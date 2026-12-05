@@ -140,3 +140,7 @@ dialog li { margin: 2px 0; }
 dialog form { text-align: right; margin-top: 12px; }
 #toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: #1f2933; color: #fff; padding: 8px 16px; border-radius: 6px; z-index: 50; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
 #toast[hidden] { display: none; }
+
+.text-btn.danger { color: var(--danger); border-color: #f1b5b5; background: #fff5f5; font-weight: 600; }
+.text-btn.danger:hover { background: var(--danger-bg); border-color: var(--danger); }
+.text-btn.danger:disabled { color: var(--muted); border-color: var(--line); background: #fff; font-weight: normal; }

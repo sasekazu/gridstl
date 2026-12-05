@@ -10,9 +10,6 @@ const ja = {
   'file.stl': 'STL出力',
   'file.stlBinary': 'STL (バイナリ)',
   'file.stlAscii': 'STL (ASCII)',
-  'file.excel': 'Excel出力',
-  'file.excel2d': 'Excel 2Dモード (断面: 頂点x,y + 三角形)',
-  'file.excel3d': 'Excel 3Dモード (3Dモデル: 頂点x,y,z + 三角形)',
   'edit.undo': '元に戻す (Ctrl+Z)',
   'edit.redo': 'やり直す (Ctrl+Y)',
   'lang.toggle': 'English',
@@ -30,7 +27,8 @@ const ja = {
   'tip.mode.drawHole': '穴を描く: 外周の内側に格子点を順にクリック。始点で閉じる (Escでキャンセル/終了)',
   'tip.deleteVertex': '選択した頂点を削除 (Delete)',
   'tip.deleteHole': '選択した穴を削除 (Shift+Delete)',
-  'tip.clearAll': '全消去',
+  'tip.clearAll': '全ての輪郭を消去 (確認あり・元に戻せます)',
+  'btn.clearAll': '全消去',
   'tip.fit2d': '全体表示',
   'grid.spacing': 'グリッド間隔',
   'grid.unit': 'mm',
@@ -69,7 +67,7 @@ const ja = {
   'msg.invalidSpacing': 'グリッド間隔は0より大きい数値にしてください',
   'msg.triFailed': '三角形分割に失敗しました。形状を見直してください',
   'msg.noOutline': '外周を描くと3Dモデルが表示されます',
-  'msg.invalidShape': '不正な形状のため、メッシュ生成とSTL/Excel出力は無効です',
+  'msg.invalidShape': '不正な形状のため、メッシュ生成とSTL出力は無効です',
   'msg.exportDisabled': '不正な形状、または断面が未完成のため出力できません',
   'msg.loaded': 'プロジェクトを読み込みました',
   'msg.loadError': '読み込みエラー: {e}',
@@ -107,10 +105,10 @@ const ja = {
   'data.kind.bottom': '底面',
   'data.kind.side': '側面',
   'data.empty': 'データなし',
-  'data.note': '番号は1始まり (ExcelSTLと同じ)',
+  'data.note': '番号は1始まり',
 
   'help.body':
-    '<h3>基本の流れ</h3><ol><li>「外周を描く」で格子点を順にクリックし、始点をクリックして閉じます。</li><li>「穴を描く」で外周の内側に穴を追加できます。</li><li>右側に押し出した3Dモデルが表示されます。高さは数値で変更できます。</li><li>STL / Excel / JSON で保存します。</li></ol>' +
+    '<h3>基本の流れ</h3><ol><li>「外周を描く」で格子点を順にクリックし、始点をクリックして閉じます。</li><li>「穴を描く」で外周の内側に穴を追加できます。</li><li>右側に押し出した3Dモデルが表示されます。高さは数値で変更できます。</li><li>STL / JSON で保存します。</li></ol>' +
     '<h3>2D操作</h3><ul><li>ホイール: ズーム / 右ドラッグ・中ドラッグ・空白ドラッグ: パン</li><li>描画中: Esc でキャンセル、Backspace で1点戻る</li><li>編集モード: 頂点ドラッグで移動、辺をダブルクリックで頂点追加、頂点を右クリックまたは Delete で削除、Shift+Delete で穴ごと削除</li><li>頂点・三角形をクリックすると選択され、データ一覧と3D表示でも強調されます</li><li>不正な形状は赤で表示され、出力が無効になります</li></ul>' +
     '<h3>3D操作</h3><ul><li>左ドラッグ: 回転 / ホイール: ズーム / 右ドラッグ: パン</li><li>視点は編集しても保持されます</li></ul>',
   'help.close': '閉じる',
@@ -125,9 +123,6 @@ const en: typeof ja = {
   'file.stl': 'Export STL',
   'file.stlBinary': 'STL (binary)',
   'file.stlAscii': 'STL (ASCII)',
-  'file.excel': 'Export Excel',
-  'file.excel2d': 'Excel 2D mode (section: x,y vertices + triangles)',
-  'file.excel3d': 'Excel 3D mode (model: x,y,z vertices + triangles)',
   'edit.undo': 'Undo (Ctrl+Z)',
   'edit.redo': 'Redo (Ctrl+Y)',
   'lang.toggle': '日本語',
@@ -144,7 +139,8 @@ const en: typeof ja = {
   'tip.mode.drawHole': 'Draw hole: click grid points inside the outline; click the first point to close (Esc cancels / exits)',
   'tip.deleteVertex': 'Delete selected vertex (Delete)',
   'tip.deleteHole': 'Delete selected hole (Shift+Delete)',
-  'tip.clearAll': 'Clear all',
+  'tip.clearAll': 'Delete every outline (asks first; Undo restores)',
+  'btn.clearAll': 'Clear all',
   'tip.fit2d': 'Zoom to fit',
   'grid.spacing': 'Grid spacing',
   'grid.unit': 'mm',
@@ -182,7 +178,7 @@ const en: typeof ja = {
   'msg.invalidSpacing': 'Grid spacing must be a number greater than 0',
   'msg.triFailed': 'Triangulation failed. Please check the shape',
   'msg.noOutline': 'Draw an outline to see the 3D model',
-  'msg.invalidShape': 'Invalid shape: mesh generation and STL/Excel export are disabled',
+  'msg.invalidShape': 'Invalid shape: mesh generation and STL export are disabled',
   'msg.exportDisabled': 'Cannot export: the shape is invalid or incomplete',
   'msg.loaded': 'Project loaded',
   'msg.loadError': 'Load error: {e}',
@@ -217,10 +213,10 @@ const en: typeof ja = {
   'data.kind.bottom': 'bottom',
   'data.kind.side': 'side',
   'data.empty': 'No data',
-  'data.note': 'Indices start at 1 (same as ExcelSTL)',
+  'data.note': 'Indices start at 1',
 
   'help.body':
-    '<h3>Workflow</h3><ol><li>Choose "Draw outline", click grid points in order and click the first point to close the loop.</li><li>Use "Draw hole" to add holes inside the outline.</li><li>The extruded 3D model appears on the right; change its height numerically.</li><li>Save as STL / Excel / JSON.</li></ol>' +
+    '<h3>Workflow</h3><ol><li>Choose "Draw outline", click grid points in order and click the first point to close the loop.</li><li>Use "Draw hole" to add holes inside the outline.</li><li>The extruded 3D model appears on the right; change its height numerically.</li><li>Save as STL / JSON.</li></ol>' +
     '<h3>2D controls</h3><ul><li>Wheel: zoom / right-drag, middle-drag or drag on empty space: pan</li><li>While drawing: Esc cancels, Backspace removes the last point</li><li>Edit mode: drag a vertex to move it, double-click an edge to add a vertex, right-click a vertex or press Delete to remove it, Shift+Delete removes the whole hole</li><li>Click a vertex or triangle to select it; it is highlighted in the data tables and in 3D</li><li>Invalid shapes are drawn in red and disable export</li></ul>' +
     '<h3>3D controls</h3><ul><li>Left-drag: rotate / wheel: zoom / right-drag: pan</li><li>The camera is kept while you edit</li></ul>',
   'help.close': 'Close',
@@ -229,11 +225,25 @@ const en: typeof ja = {
 const dict: Record<Lang, Record<string, string>> = { ja, en };
 export type MsgKey = keyof typeof ja;
 
-let current: Lang = (() => {
-  const saved = typeof localStorage !== 'undefined' ? localStorage.getItem('gridstl.lang') : null;
-  if (saved === 'ja' || saved === 'en') return saved;
-  return typeof navigator !== 'undefined' && navigator.language.startsWith('ja') ? 'ja' : 'en';
-})();
+/** Saved choice first; otherwise the browser's preferred languages (Japanese -> ja, everything else -> en). */
+export function detectLang(): Lang {
+  try {
+    const saved = localStorage.getItem('gridstl.lang');
+    if (saved === 'ja' || saved === 'en') return saved;
+  } catch {
+    /* storage unavailable */
+  }
+  const prefs = typeof navigator !== 'undefined' ? (navigator.languages?.length ? navigator.languages : [navigator.language]) : [];
+  for (const p of prefs) {
+    const code = (p ?? '').toLowerCase();
+    if (code.startsWith('ja')) return 'ja';
+    if (code.startsWith('en')) return 'en';
+  }
+  const tz = typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone : '';
+  return tz === 'Asia/Tokyo' ? 'ja' : 'en';
+}
+
+let current: Lang = detectLang();
 
 export const getLang = (): Lang => current;
 

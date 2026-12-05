@@ -14,7 +14,7 @@ export interface SectionRing {
 }
 
 /**
- * The 2D cross-section as vertex / triangle arrays (the data that is shown in the tables and exported to Excel).
+ * The 2D cross-section as vertex / triangle arrays (the data that is shown in the tables).
  * Vertex order: outer ring first (counter-clockwise), then each hole (clockwise).
  */
 export interface Section {

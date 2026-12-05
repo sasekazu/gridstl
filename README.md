@@ -15,7 +15,7 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
 
 | 領域 | 内容 |
 | --- | --- |
-| 上部 | タイトル、プロジェクト(JSON)の開く/保存、STL/Excel 出力、元に戻す/やり直す、言語切替(日本語/English)、ヘルプ |
+| 上部 | タイトル、プロジェクト(JSON)の開く/保存、STL 出力、元に戻す/やり直す、言語切替(日本語/English)、ヘルプ |
 | 左 | **2D断面編集**: グリッド、輪郭の描画と編集、三角形分割・頂点番号・三角形番号・頂点座標の表示切替、不正形状の表示 |
 | 右 | **3Dプレビュー** (Three.js): 回転・拡大縮小・パン、視点(正面/上面/斜め/リセット)、押し出し高さ、エッジ/頂点/番号の表示切替 |
 | 下 | **データ一覧**(折りたたみ式): 2D断面/3Dモデルの頂点座標と三角形インデックス。選択は2D・3D・一覧で連動 |
@@ -25,7 +25,7 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
 1. **外周を描く**: 「外周を描く」モードで格子点を順にクリックし、始点をクリックして閉じます。頂点は常に格子点にスナップします（単位は mm）。
 2. **穴を描く**: 外周を閉じたら「穴を描く」で外周の内側に閉曲線を追加します（複数可）。外周は青、穴は紫で表示されます。
 3. 断面が有効なら自動で三角形分割され、右側に押し出した 3D モデルが表示されます。高さは数値入力で変更できます（Z=0 から Z=高さまで）。
-4. **STL 出力** / **Excel 出力** / **JSON 保存** で書き出します。
+4. **STL 出力** / **JSON 保存** で書き出します。
 
 ### 2D 操作
 
@@ -37,13 +37,13 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
 | 頂点の追加 | 編集モードで辺をダブルクリック |
 | 頂点の削除 | 頂点を選択して `Delete`、または頂点を右クリック（各輪郭は3頂点以上を保つ） |
 | 穴ごと削除 | 穴の頂点を選択して `Shift+Delete` / ツールバーのボタン / 右上の「穴N ×」 |
-| 全消去 | ゴミ箱ボタン（確認ダイアログ付き。元に戻すで復元可） |
+| 全消去 | 2D 画面右上の赤い「全消去」ボタン（確認ダイアログ付き。元に戻すで復元可） |
 | 元に戻す / やり直す | `Ctrl+Z` / `Ctrl+Y`（`Ctrl+Shift+Z`） |
 | 要素の選択 | 頂点・三角形をクリック → 一覧と3Dで強調表示。一覧の行や3D上の面/頂点をクリックしても逆方向に連動 |
 
 ### 不正形状の検出
 
-次の状態を検出して該当箇所を赤で示し、メッシュ生成・STL/Excel 出力を無効にします。
+次の状態を検出して該当箇所を赤で示し、メッシュ生成・STL 出力を無効にします。
 
 自己交差 / 重複頂点 / 面積ゼロの多角形 / 外周からはみ出した穴 / 外周と穴の接触・交差 / 穴同士の接触・重複・包含
 
@@ -56,20 +56,6 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
 
 ### STL
 バイナリ STL（ASCII も選択可）。単位は mm。プレビュー用のグリッドや軸は含みません。
-
-### Excel（ExcelSTL 互換）
-[ExcelSTL](https://github.com/sasekazu/excelstl) の仕様に合わせた `.xlsx` を出力します。
-
-- `Sheet1`: 頂点座標（1行1頂点、ヘッダー無し）
-- `Sheet2`: 三角形の頂点インデックス（3列、ヘッダー無し、**インデックスは1始まり**: Sheet1 の1行目が頂点1）
-
-| モード | Sheet1 | Sheet2 |
-| --- | --- | --- |
-| 2D（断面） | x, y（2列） | 断面の三角形。ExcelSTL の 2D モード（押し出し）にそのまま読み込める |
-| 3D（モデル） | x, y, z（3列） | 押し出し後の全三角形（反時計回り）。ExcelSTL の 3D モードで読み込める |
-
-座標は mm なので、ExcelSTL では単位に「mm」を選んでください（2D モードの押し出し厚さは ExcelSTL 側の設定になります）。
-GridSTL の画面上の頂点番号・三角形番号も ExcelSTL に合わせて 1 始まりです。
 
 ### プロジェクト (JSON)
 ```jsonc
@@ -111,7 +97,7 @@ src/
     validate.ts            # 形状検証 (不正形状の検出)
     triangulate.ts         # 正規化 + earcut による三角形分割
     mesh.ts                # 押し出し・体積・水密性/法線の検査
-    stl.ts excel.ts project.ts history.ts
+    stl.ts project.ts history.ts
   state/store.ts           # アプリ状態 (編集操作・Undo/Redo・選択の連動)
   ui/                      # Canvas 2Dエディタ / Three.js プレビュー / データ一覧 / i18n
   main.ts                  # 画面の組み立て
@@ -122,7 +108,7 @@ tests/                     # 凸/凹多角形・複数の穴・不正形状・�
 
 `npm test` で次を検証します: 凸・凹多角形、複数の穴、共線頂点、ランダム多角形(ファジング)の分割精度と
 水密性、法線方向（上面 +Z・底面 −Z・側面は外向き）、体積＝断面積×高さ、オイラー標数、全ての不正形状の検出、
-STL/Excel/JSON の入出力、Undo/Redo と 2D/3D の選択連動。
+STL/JSON の入出力、Undo/Redo と 2D/3D の選択連動。
 
 ## GitHub Pages への公開
 
@@ -132,4 +118,4 @@ STL/Excel/JSON の入出力、Undo/Redo と 2D/3D の選択連動。
 
 ## ライセンス・クレジット
 
-[earcut](https://github.com/mapbox/earcut) (ISC), [three.js](https://threejs.org/) (MIT), [fflate](https://github.com/101arrowz/fflate) (MIT)。
+[earcut](https://github.com/mapbox/earcut) (ISC), [three.js](https://threejs.org/) (MIT)。

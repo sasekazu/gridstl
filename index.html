@@ -47,13 +47,6 @@
               <button data-fmt="ascii" data-i18n="file.stlAscii"></button>
             </div>
           </div>
-          <div class="menu-wrap">
-            <button class="text-btn" id="btn-excel" data-i18n-title="file.excel"><svg class="ic"><use href="#i-download"/></svg><span>Excel</span></button>
-            <div class="menu" id="menu-excel" hidden>
-              <button data-mode="2d" data-i18n="file.excel2d"></button>
-              <button data-mode="3d" data-i18n="file.excel3d"></button>
-            </div>
-          </div>
         </div>
         <div class="group">
           <button class="icon-btn" id="btn-undo" data-i18n-title="edit.undo"><svg class="ic"><use href="#i-undo"/></svg></button>
@@ -75,11 +68,12 @@
             <span class="sep"></span>
             <button class="icon-btn" id="btn-del-vertex" data-i18n-title="tip.deleteVertex"><svg class="ic"><use href="#i-del-vertex"/></svg></button>
             <button class="icon-btn" id="btn-del-hole" data-i18n-title="tip.deleteHole"><svg class="ic"><use href="#i-del-hole"/></svg></button>
-            <button class="icon-btn" id="btn-clear" data-i18n-title="tip.clearAll"><svg class="ic"><use href="#i-trash"/></svg></button>
-            <span class="sep"></span>
+                        <span class="sep"></span>
             <label class="field" id="grid-field"><span data-i18n="grid.spacing"></span>
               <input type="number" id="grid-spacing" min="0.001" step="any" value="10" /><span class="unit">mm</span></label>
             <button class="icon-btn" id="btn-fit2d" data-i18n-title="tip.fit2d"><svg class="ic"><use href="#i-fit"/></svg></button>
+            <span class="spacer"></span>
+            <button class="text-btn danger" id="btn-clear" data-i18n-title="tip.clearAll"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="btn.clearAll"></span></button>
           </div>
           <div class="toolbar sub">
             <label class="chip"><input type="checkbox" id="d-tri2d" /><span data-i18n="disp.tri2d"></span></label>

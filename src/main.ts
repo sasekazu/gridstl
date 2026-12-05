@@ -1,5 +1,4 @@
 import './style.css';
-import { exportExcel, type ExcelMode } from './core/excel';
 import { meshBounds } from './core/mesh';
 import { parseProject, serializeProject } from './core/project';
 import { toAsciiStl, toBinaryStl } from './core/stl';
@@ -89,7 +88,6 @@ function updateButtons(): void {
   ($('btn-clear') as HTMLButtonElement).disabled = !store.project.shape.outer && store.drawing.length === 0;
   const ok = store.canExport;
   ($('btn-stl') as HTMLButtonElement).disabled = !ok;
-  ($('btn-excel') as HTMLButtonElement).disabled = !ok;
   if (!ok) {
     closeMenus();
   }
@@ -297,7 +295,7 @@ heightInput.addEventListener('blur', () => {
 function closeMenus(): void {
   document.querySelectorAll<HTMLElement>('.menu').forEach((m) => (m.hidden = true));
 }
-for (const [btn, menu] of [['btn-stl', 'menu-stl'], ['btn-excel', 'menu-excel']] as const) {
+for (const [btn, menu] of [['btn-stl', 'menu-stl']] as const) {
   $(btn).addEventListener('click', (e) => {
     e.stopPropagation();
     const m = $(menu);
@@ -318,15 +316,6 @@ $('menu-stl').addEventListener('click', (e) => {
   toast(t('msg.exported', { name: 'gridstl.stl' }));
 });
 
-$('menu-excel').addEventListener('click', (e) => {
-  const mode = (e.target as HTMLElement).dataset.mode as ExcelMode | undefined;
-  if (!mode) return;
-  const d = store.derived;
-  if (!d.mesh || !d.section || !store.canExport) return store.flash('msg.exportDisabled', 'error');
-  const name = `gridstl-${mode}.xlsx`;
-  download(name, exportExcel(d.section, d.mesh, mode), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  toast(t('msg.exported', { name }));
-});
 
 // ------------------------------------------------------------------ project file
 $('btn-save').addEventListener('click', () => {

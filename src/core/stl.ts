@@ -22,7 +22,7 @@ export function toBinaryStl(mesh: Mesh3D, name = 'GridSTL'): ArrayBuffer {
   return buf;
 }
 
-/** ASCII STL (same text layout as ExcelSTL's output). */
+/** ASCII STL (human readable, handy for learning the format). */
 export function toAsciiStl(mesh: Mesh3D, name = 'gridstl'): string {
   const lines: string[] = [`solid ${name}`];
   mesh.triangles.forEach((t, i) => {

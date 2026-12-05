@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { extrude } from '../src/core/mesh';
 import { readBinaryStl, toAsciiStl, toBinaryStl } from '../src/core/stl';
-import { exportExcel, readXlsx } from '../src/core/excel';
 import { triangulate } from '../src/core/triangulate';
 import { defaultProject, parseProject, ProjectFileError, serializeProject } from '../src/core/project';
 import { History } from '../src/core/history';
-import { rect, validShapes } from './helpers';
+import { validShapes } from './helpers';
 
 const sec = triangulate(validShapes.oneHole)!;
 const mesh = extrude(sec, 4);
@@ -26,35 +25,6 @@ describe('STL', () => {
     const txt = toAsciiStl(mesh);
     expect(txt.match(/facet normal/g)!.length).toBe(mesh.triangles.length);
     expect(txt.startsWith('solid')).toBe(true);
-  });
-});
-
-describe('Excel (ExcelSTL compatible)', () => {
-  it('2D mode: Sheet1 = x,y ; Sheet2 = 1-based triangles ; no header', () => {
-    const x = readXlsx(exportExcel(sec, mesh, '2d'));
-    expect(x.sheetNames).toEqual(['Sheet1', 'Sheet2']);
-    expect(x.sheet1.length).toBe(sec.vertices.length);
-    expect(x.sheet1.every((r) => r.length === 2)).toBe(true);
-    expect(x.sheet1[0]).toEqual([sec.vertices[0].x, sec.vertices[0].y]);
-    expect(x.sheet2.length).toBe(sec.triangles.length);
-    expect(x.sheet2.every((r) => r.length === 3)).toBe(true);
-    const all = x.sheet2.flat();
-    expect(Math.min(...all)).toBe(1);
-    expect(Math.max(...all)).toBe(sec.vertices.length);
-    expect(x.sheet2[0]).toEqual(sec.triangles[0].map((i) => i + 1));
-  });
-  it('3D mode: Sheet1 = x,y,z ; Sheet2 = 1-based triangles', () => {
-    const x = readXlsx(exportExcel(sec, mesh, '3d'));
-    expect(x.sheet1.length).toBe(mesh.vertices.length);
-    expect(x.sheet1.every((r) => r.length === 3)).toBe(true);
-    expect(x.sheet2.length).toBe(mesh.triangles.length);
-    expect(Math.max(...x.sheet2.flat())).toBe(mesh.vertices.length);
-  });
-  it('matches the structure of the ExcelSTL sample (square-1cm: 4 vertices, 2 triangles)', () => {
-    const s = triangulate({ outer: rect(0, 0, 1, 1), holes: [] })!;
-    const x = readXlsx(exportExcel(s, extrude(s, 1), '2d'));
-    expect(x.sheet1).toEqual([[0, 0], [1, 0], [1, 1], [0, 1]]);
-    expect(x.sheet2.length).toBe(2);
   });
 });
 
