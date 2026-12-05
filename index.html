@@ -40,13 +40,7 @@
           <input type="file" id="file-input" accept=".json,application/json" hidden />
         </div>
         <div class="group">
-          <div class="menu-wrap">
-            <button class="text-btn" id="btn-stl" data-i18n-title="file.stl"><svg class="ic"><use href="#i-download"/></svg><span>STL</span></button>
-            <div class="menu" id="menu-stl" hidden>
-              <button data-fmt="binary" data-i18n="file.stlBinary"></button>
-              <button data-fmt="ascii" data-i18n="file.stlAscii"></button>
-            </div>
-          </div>
+          <button class="text-btn" id="btn-stl" data-i18n-title="file.stl"><svg class="ic"><use href="#i-download"/></svg><span>STL</span></button>
         </div>
         <div class="group">
           <button class="icon-btn" id="btn-undo" data-i18n-title="edit.undo"><svg class="ic"><use href="#i-undo"/></svg></button>
@@ -70,7 +64,7 @@
             <button class="icon-btn" id="btn-del-hole" data-i18n-title="tip.deleteHole"><svg class="ic"><use href="#i-del-hole"/></svg></button>
                         <span class="sep"></span>
             <label class="field" id="grid-field"><span data-i18n="grid.spacing"></span>
-              <input type="number" id="grid-spacing" min="0" step="1" value="10" /><span class="unit">mm</span></label>
+              <input type="number" id="grid-spacing" min="0" step="1" value="5" /><span class="unit">mm</span></label>
             <button class="icon-btn" id="btn-fit2d" data-i18n-title="tip.fit2d"><svg class="ic"><use href="#i-fit"/></svg></button>
             <span class="spacer"></span>
             <button class="text-btn danger" id="btn-clear" data-i18n-title="tip.clearAll"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="btn.clearAll"></span></button>

@@ -1,7 +1,7 @@
 import './style.css';
 import { meshBounds } from './core/mesh';
 import { parseProject, serializeProject } from './core/project';
-import { toAsciiStl, toBinaryStl } from './core/stl';
+import { toBinaryStl } from './core/stl';
 import type { Issue } from './core/validate';
 import { Store, type Mode } from './state/store';
 import { DataPanel } from './ui/dataPanel';
@@ -95,9 +95,6 @@ function updateButtons(): void {
   ($('btn-clear') as HTMLButtonElement).disabled = !store.project.shape.outer && store.drawing.length === 0;
   const ok = store.canExport;
   ($('btn-stl') as HTMLButtonElement).disabled = !ok;
-  if (!ok) {
-    closeMenus();
-  }
 }
 
 function updateRingChips(): void {
@@ -300,31 +297,13 @@ heightInput.addEventListener('blur', () => {
   heightInput.value = String(store.project.extrudeHeight);
 });
 
-// ------------------------------------------------------------------ menus
-function closeMenus(): void {
-  document.querySelectorAll<HTMLElement>('.menu').forEach((m) => (m.hidden = true));
-}
-for (const [btn, menu] of [['btn-stl', 'menu-stl']] as const) {
-  $(btn).addEventListener('click', (e) => {
-    e.stopPropagation();
-    const m = $(menu);
-    const was = m.hidden;
-    closeMenus();
-    m.hidden = !was;
-  });
-}
-document.addEventListener('click', closeMenus);
-
-$('menu-stl').addEventListener('click', (e) => {
-  const fmtName = (e.target as HTMLElement).dataset.fmt;
-  if (!fmtName) return;
+// ------------------------------------------------------------------ STL export (binary)
+$('btn-stl').addEventListener('click', () => {
   const mesh = store.derived.mesh;
   if (!mesh || !store.canExport) return store.flash('msg.exportDisabled', 'error');
-  if (fmtName === 'ascii') download('gridstl.stl', toAsciiStl(mesh), 'model/stl');
-  else download('gridstl.stl', toBinaryStl(mesh), 'model/stl');
+  download('gridstl.stl', toBinaryStl(mesh), 'model/stl');
   toast(t('msg.exported', { name: 'gridstl.stl' }));
 });
-
 
 // ------------------------------------------------------------------ project file
 $('btn-save').addEventListener('click', () => {

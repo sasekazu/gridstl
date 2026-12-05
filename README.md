@@ -24,7 +24,7 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
 
 ## 使い方
 
-1. **外周を描く**: 「かたちを かく」モードで格子点を順にクリックし、始点をクリックして閉じます。頂点は常に格子点にスナップします（単位は mm）。
+1. **外周を描く**: 「かたちを かく」モードで格子点を順にクリックし、始点をクリックして閉じます。頂点は常に格子点にスナップします（単位は mm）。最初の作業範囲は 5cm × 5cm、グリッド間隔は 5mm です（間隔は変更できます）。
 2. **穴を描く**: 外周を閉じたら「あなを かく」で外周の内側に閉曲線を追加します（複数可）。外周は青、穴は紫で表示されます。
 3. 断面が有効なら自動で三角形分割され、右側に押し出した 3D モデルが表示されます。高さは数値入力で変更できます（Z=0 から Z=高さまで）。
 4. **STL 出力** / **JSON 保存** で書き出します。
@@ -57,7 +57,7 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
 ## ファイル形式
 
 ### STL
-バイナリ STL（ASCII も選択可）。単位は mm。プレビュー用のグリッドや軸は含みません。
+バイナリ STL。単位は mm。プレビュー用のグリッドや軸は含みません。
 
 ### プロジェクト (JSON)
 ```jsonc
@@ -66,7 +66,7 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
   "version": 1,                       // ファイル形式のバージョン
   "outer": [[0,0],[60,0], ...],       // 外周の頂点 [x, y] (mm)。未作成なら null
   "holes": [[[10,10],[10,20], ...]],  // 穴ごとの頂点
-  "grid": { "spacing": 10 },          // グリッド間隔 (mm)
+  "grid": { "spacing": 5 },            // グリッド間隔 (mm)
   "extrudeHeight": 10,                // 押し出し高さ (mm)
   "display": { "tri2d": true, ... }   // 表示設定
 }

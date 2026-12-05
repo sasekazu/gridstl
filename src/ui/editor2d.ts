@@ -12,7 +12,7 @@ const C = {
   outer: '#1d4ed8',
   hole: '#9333ea',
   fill: 'rgba(37, 99, 235, 0.10)',
-  tri: '#9aa8bb',
+  tri: 'rgba(100, 116, 139, 0.35)',
   sel: '#f59e0b',
   danger: '#dc2626',
 };
@@ -99,7 +99,8 @@ export class Editor2D {
 
   fit(): void {
     const rings = this.allRings();
-    let minX = -10, minY = -10, maxX = 110, maxY = 90;
+    // default work area: 5 cm x 5 cm (with a small margin)
+    let minX = -5, minY = -5, maxX = 55, maxY = 55;
     if (rings.length) {
       minX = minY = Infinity;
       maxX = maxY = -Infinity;
@@ -447,7 +448,7 @@ export class Editor2D {
       c.fill('evenodd');
       if (store.project.display.tri2d) {
         c.strokeStyle = C.tri;
-        c.lineWidth = 1;
+        c.lineWidth = 0.8;
         c.beginPath();
         for (const t of d.section.triangles) {
           const [a, b, cc] = t.map((i) => this.toScreen(d.section!.vertices[i]));

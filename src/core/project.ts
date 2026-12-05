@@ -40,7 +40,7 @@ export const defaultDisplay = (): DisplaySettings => ({
 
 export const defaultProject = (): ProjectData => ({
   shape: { outer: null, holes: [] },
-  grid: { spacing: 10 },
+  grid: { spacing: 5 },
   extrudeHeight: 10,
   display: defaultDisplay(),
 });

@@ -22,22 +22,6 @@ export function toBinaryStl(mesh: Mesh3D, name = 'GridSTL'): ArrayBuffer {
   return buf;
 }
 
-/** ASCII STL (human readable, handy for learning the format). */
-export function toAsciiStl(mesh: Mesh3D, name = 'gridstl'): string {
-  const lines: string[] = [`solid ${name}`];
-  mesh.triangles.forEach((t, i) => {
-    const n = triangleNormal(mesh, i);
-    lines.push(`facet normal ${n.x} ${n.y} ${n.z}`, 'outer loop');
-    for (const k of t) {
-      const p = mesh.vertices[k];
-      lines.push(`vertex ${p.x} ${p.y} ${p.z}`);
-    }
-    lines.push('endloop', 'endfacet');
-  });
-  lines.push(`endsolid ${name}`);
-  return lines.join('\n') + '\n';
-}
-
 /** Minimal binary STL reader used by the tests (and handy for debugging). */
 export function readBinaryStl(buf: ArrayBuffer): { normals: number[][]; triangles: number[][][] } {
   const dv = new DataView(buf);

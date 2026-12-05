@@ -36,8 +36,8 @@ export class Preview3D {
   private helpers = new THREE.Group();
 
   private mesh: Mesh3D | null = null;
-  private center = new THREE.Vector3(50, 50, 5);
-  private size = 100;
+  private center = new THREE.Vector3(25, 25, 5);
+  private size = 50; // default work area: 5 cm
   private needsFit = true;
   private raf = 0;
   private w = 1;
@@ -187,7 +187,7 @@ export class Preview3D {
       }
       const lg = new THREE.BufferGeometry();
       lg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(lines), 3));
-      this.edges = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: COLORS.edge, transparent: true, opacity: 0.7 }));
+      this.edges = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: COLORS.edge, transparent: true, opacity: 0.4 }));
       this.scene.add(this.edges);
 
       const pg = new THREE.BufferGeometry();

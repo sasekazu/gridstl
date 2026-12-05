@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { extrude } from '../src/core/mesh';
-import { readBinaryStl, toAsciiStl, toBinaryStl } from '../src/core/stl';
+import { readBinaryStl, toBinaryStl } from '../src/core/stl';
 import { triangulate } from '../src/core/triangulate';
 import { defaultProject, parseProject, ProjectFileError, serializeProject } from '../src/core/project';
 import { History } from '../src/core/history';
@@ -20,11 +20,6 @@ describe('STL', () => {
     expect(Math.max(...zs)).toBe(4);
     // facet normals are unit length
     for (const n of stl.normals) expect(Math.hypot(...n)).toBeCloseTo(1, 5);
-  });
-  it('ascii: one facet per triangle', () => {
-    const txt = toAsciiStl(mesh);
-    expect(txt.match(/facet normal/g)!.length).toBe(mesh.triangles.length);
-    expect(txt.startsWith('solid')).toBe(true);
   });
 });
 
