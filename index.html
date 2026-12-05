@@ -70,7 +70,7 @@
             <button class="icon-btn" id="btn-del-hole" data-i18n-title="tip.deleteHole"><svg class="ic"><use href="#i-del-hole"/></svg></button>
                         <span class="sep"></span>
             <label class="field" id="grid-field"><span data-i18n="grid.spacing"></span>
-              <input type="number" id="grid-spacing" min="0.001" step="any" value="10" /><span class="unit">mm</span></label>
+              <input type="number" id="grid-spacing" min="0" step="1" value="10" /><span class="unit">mm</span></label>
             <button class="icon-btn" id="btn-fit2d" data-i18n-title="tip.fit2d"><svg class="ic"><use href="#i-fit"/></svg></button>
             <span class="spacer"></span>
             <button class="text-btn danger" id="btn-clear" data-i18n-title="tip.clearAll"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="btn.clearAll"></span></button>
@@ -83,6 +83,7 @@
             <span class="spacer"></span>
             <div class="rings" id="ring-list"></div>
           </div>
+          <div class="hint-bar" id="hint2d"></div>
           <div class="canvas-wrap" id="wrap2d">
             <canvas id="canvas2d"></canvas>
             <div class="badge" id="mode-badge"></div>
@@ -105,7 +106,7 @@
             <button class="text-btn" id="view-iso" data-i18n-title="view.iso"><span data-i18n="view.iso"></span></button>
             <span class="sep"></span>
             <label class="field"><span data-i18n="height.label"></span>
-              <input type="number" id="extrude-height" min="0.001" step="any" value="10" /><span class="unit">mm</span></label>
+              <input type="number" id="extrude-height" min="0" step="1" value="10" /><span class="unit">mm</span></label>
           </div>
           <div class="toolbar sub">
             <label class="chip"><input type="checkbox" id="d-edges3d" /><span data-i18n="disp.edges3d"></span></label>

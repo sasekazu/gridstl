@@ -79,6 +79,13 @@ function selectedDrawnVertex(): { ring: number; index: number } | null {
   return store.ringVertex(sel.space === '2d' ? sel.index : sel.index % Math.max(n, 1));
 }
 
+function updateHint(): void {
+  let key: MsgKey = 'hint.edit';
+  if (store.mode === 'drawOuter') key = store.drawing.length ? 'hint.drawOuterN' : 'hint.drawOuter0';
+  else if (store.mode === 'drawHole') key = store.drawing.length ? 'hint.drawHoleN' : 'hint.drawHole0';
+  $('hint2d').textContent = t(key);
+}
+
 function updateButtons(): void {
   ($('btn-undo') as HTMLButtonElement).disabled = !store.canUndo;
   ($('btn-redo') as HTMLButtonElement).disabled = !store.canRedo;
@@ -201,6 +208,7 @@ function syncInputs(): void {
 }
 
 function refreshAll(): void {
+  updateHint();
   updateModeButtons();
   updateButtons();
   updateRingChips();
@@ -219,6 +227,7 @@ for (const topic of ['model', 'selection', 'mode', 'history', 'drawing', 'messag
     if (topic === 'model' || topic === 'message') updateNotice();
     if (topic === 'mode' || topic === 'model' || topic === 'history') updateModeButtons();
     if (topic === 'drawing') updateButtons();
+    if (topic === 'mode' || topic === 'drawing') updateHint();
     if (topic === 'display' || topic === 'grid') syncInputs();
   });
 }

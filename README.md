@@ -11,6 +11,8 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
   （リポジトリ名・アカウント名が異なる場合は `https://<ユーザー名>.github.io/<リポジトリ名>/` に読み替えてください）
 - 参考: [ExcelSTL](https://github.com/sasekazu/excelstl) / [2.5D-Mesher](https://github.com/sasekazu/2.5D-Mesher)
 
+日本語表示は、小学校中学年（4年生くらい）でも読めるよう、ひらがな中心のやさしい言葉にしています（かど＝頂点、さんかく＝三角形、たいせき＝体積）。画面の上に「次にやること」のヒントも出ます。English UI is also available (auto-detected, switchable).
+
 ## 画面構成
 
 | 領域 | 内容 |
@@ -22,8 +24,8 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
 
 ## 使い方
 
-1. **外周を描く**: 「外周を描く」モードで格子点を順にクリックし、始点をクリックして閉じます。頂点は常に格子点にスナップします（単位は mm）。
-2. **穴を描く**: 外周を閉じたら「穴を描く」で外周の内側に閉曲線を追加します（複数可）。外周は青、穴は紫で表示されます。
+1. **外周を描く**: 「かたちを かく」モードで格子点を順にクリックし、始点をクリックして閉じます。頂点は常に格子点にスナップします（単位は mm）。
+2. **穴を描く**: 外周を閉じたら「あなを かく」で外周の内側に閉曲線を追加します（複数可）。外周は青、穴は紫で表示されます。
 3. 断面が有効なら自動で三角形分割され、右側に押し出した 3D モデルが表示されます。高さは数値入力で変更できます（Z=0 から Z=高さまで）。
 4. **STL 出力** / **JSON 保存** で書き出します。
 
@@ -37,7 +39,7 @@ A GUI counterpart of ExcelSTL, also meant for learning how vertices and triangle
 | 頂点の追加 | 編集モードで辺をダブルクリック |
 | 頂点の削除 | 頂点を選択して `Delete`、または頂点を右クリック（各輪郭は3頂点以上を保つ） |
 | 穴ごと削除 | 穴の頂点を選択して `Shift+Delete` / ツールバーのボタン / 右上の「穴N ×」 |
-| 全消去 | 2D 画面右上の赤い「全消去」ボタン（確認ダイアログ付き。元に戻すで復元可） |
+| 全消去 | 2D 画面右上の赤い「ぜんぶ けす」ボタン（確認ダイアログ付き。元に戻すで復元可） |
 | 元に戻す / やり直す | `Ctrl+Z` / `Ctrl+Y`（`Ctrl+Shift+Z`） |
 | 要素の選択 | 頂点・三角形をクリック → 一覧と3Dで強調表示。一覧の行や3D上の面/頂点をクリックしても逆方向に連動 |
 
