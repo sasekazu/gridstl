@@ -206,6 +206,20 @@ describe('Store: numbering and selection sync', () => {
   });
 });
 
+describe('Store: grid snap setting', () => {
+  it('defaults to on, toggles, and emits a grid event only on change', () => {
+    const s = new Store();
+    let n = 0;
+    s.on('grid', () => n++);
+    expect(s.project.grid.snap).toBe(true);
+    s.setGridSnap(true);
+    expect(n).toBe(0);
+    s.setGridSnap(false);
+    expect(s.project.grid.snap).toBe(false);
+    expect(n).toBe(1);
+  });
+});
+
 describe('Store: events', () => {
   it('notifies model / history / selection listeners', () => {
     const s = new Store();

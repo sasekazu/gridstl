@@ -28,11 +28,15 @@ describe('project file', () => {
     const p = defaultProject();
     p.shape = validShapes.twoHoles;
     p.extrudeHeight = 12.5;
-    p.grid = { spacing: 2.5 };
+    p.grid = { spacing: 2.5, snap: false };
     p.display.vertexNumbers2d = false;
     const text = serializeProject(p);
     expect(JSON.parse(text).version).toBe(1);
     expect(parseProject(text)).toEqual(p);
+  });
+  it('treats a file without the snap setting as snapping on', () => {
+    const text = JSON.stringify({ format: 'gridstl-project', version: 1, grid: { spacing: 2 } });
+    expect(parseProject(text).grid).toEqual({ spacing: 2, snap: true });
   });
   it('rejects bad files with a clear error', () => {
     expect(() => parseProject('nope')).toThrow(ProjectFileError);

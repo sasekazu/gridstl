@@ -17,6 +17,8 @@ export interface DisplaySettings {
 export interface GridSettings {
   /** Grid spacing in mm. */
   spacing: number;
+  /** Snap pointer positions to the grid (default). When false, points are placed freely (0.01 mm resolution). */
+  snap: boolean;
 }
 
 /** Everything that is saved in a project file. */
@@ -40,7 +42,7 @@ export const defaultDisplay = (): DisplaySettings => ({
 
 export const defaultProject = (): ProjectData => ({
   shape: { outer: null, holes: [] },
-  grid: { spacing: 5 },
+  grid: { spacing: 5, snap: true },
   extrudeHeight: 5,
   display: defaultDisplay(),
 });
@@ -100,6 +102,7 @@ export function parseProject(text: string): ProjectData {
 
   const g = (o.grid ?? {}) as Partial<GridSettings>;
   const spacing = typeof g.spacing === 'number' && g.spacing > 0 && Number.isFinite(g.spacing) ? g.spacing : def.grid.spacing;
+  const snap = typeof g.snap === 'boolean' ? g.snap : def.grid.snap;
   const h = typeof o.extrudeHeight === 'number' && o.extrudeHeight > 0 && Number.isFinite(o.extrudeHeight) ? o.extrudeHeight : def.extrudeHeight;
 
   const display = defaultDisplay();
@@ -107,5 +110,5 @@ export function parseProject(text: string): ProjectData {
   for (const k of Object.keys(display) as (keyof DisplaySettings)[]) {
     if (typeof d[k] === 'boolean') display[k] = d[k] as boolean;
   }
-  return { shape: cloneShape({ outer, holes }), grid: { spacing }, extrudeHeight: h, display };
+  return { shape: cloneShape({ outer, holes }), grid: { spacing, snap }, extrudeHeight: h, display };
 }

@@ -21,6 +21,8 @@ const C = {
 const VERTEX_HIT = 9;
 const EDGE_HIT = 6;
 const CLOSE_HIT = 11;
+const FREE_DIV = 100; // placement resolution when grid snapping is off: 1/100 mm
+const roundFree = (v: number): number => Math.round(v * FREE_DIV) / FREE_DIV + 0; // divide (not multiply) so 15.81 stays 15.81
 const DEL_R = 10; // radius of the on-canvas delete (x) button
 
 type Drag =
@@ -96,6 +98,7 @@ export class Editor2D {
   }
 
   private snap(p: Vec2, spacing = this.effectiveSpacing()): Vec2 {
+    if (!this.store.project.grid.snap) return { x: roundFree(p.x), y: roundFree(p.y) };
     return { x: roundCoord(Math.round(p.x / spacing) * spacing), y: roundCoord(Math.round(p.y / spacing) * spacing) };
   }
 
@@ -229,6 +232,10 @@ export class Editor2D {
     const ring = this.store.ringOf(edge.ring)!;
     const a = ring[edge.edge];
     const b = ring[(edge.edge + 1) % ring.length];
+    if (!this.store.project.grid.snap) {
+      const q = this.snap(edge.point);
+      if (!samePoint(q, a) && !samePoint(q, b)) return q;
+    }
     const eff = this.effectiveSpacing();
     for (let k = 1; k >= 1 / 64; k /= 2) {
       const p = this.snap(edge.point, eff * k);

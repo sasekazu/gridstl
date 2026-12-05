@@ -181,6 +181,7 @@ function updateStats(): void {
 function syncInputs(): void {
   const gs = $('grid-spacing') as HTMLInputElement;
   if (document.activeElement !== gs) gs.value = String(store.project.grid.spacing);
+  ($('grid-snap') as HTMLInputElement).checked = store.project.grid.snap;
   const eh = $('extrude-height') as HTMLInputElement;
   if (document.activeElement !== eh) eh.value = String(store.project.extrudeHeight);
   const disp = store.project.display;
@@ -261,6 +262,8 @@ const displayBindings: [string, Parameters<Store['setDisplay']>[0]][] = [
 for (const [id, key] of displayBindings) {
   $(id).addEventListener('change', (e) => store.setDisplay(key, (e.target as HTMLInputElement).checked));
 }
+
+($('grid-snap') as HTMLInputElement).addEventListener('change', (e) => store.setGridSnap((e.target as HTMLInputElement).checked));
 
 const gridInput = $('grid-spacing') as HTMLInputElement;
 gridInput.addEventListener('input', () => {

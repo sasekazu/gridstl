@@ -369,6 +369,12 @@ export class Store {
     return true;
   }
 
+  setGridSnap(on: boolean): void {
+    if (this.project.grid.snap === on) return;
+    this.project.grid.snap = on;
+    this.emit('grid');
+  }
+
   setDisplay<K extends keyof DisplaySettings>(key: K, value: DisplaySettings[K]): void {
     this.project.display[key] = value;
     this.emit('display');
