@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GridSTL</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Cpath d='M6 6h20v20H6zM6 16h20M16 6v20' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-select" viewBox="0 0 24 24"><path d="M6 3l12 9-5.2 1.2L15.5 19l-2.6 1.2-2.7-5.8L6 17z" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-outline" viewBox="0 0 24 24"><path d="M4 18L7 5l12 3-3 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><g fill="currentColor"><circle cx="4" cy="18" r="1.8"/><circle cx="7" cy="5" r="1.8"/><circle cx="19" cy="8" r="1.8"/><circle cx="16" cy="19" r="1.8"/></g></symbol>
+        <symbol id="i-hole" viewBox="0 0 24 24"><path d="M3 3h18v18H3z M8 8v8h8V8z" fill="currentColor" fill-opacity=".18" fill-rule="evenodd" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="i-del-vertex" viewBox="0 0 24 24"><circle cx="9" cy="15" r="3.2" fill="currentColor"/><path d="M15 4l6 6M21 4l-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+        <symbol id="i-del-hole" viewBox="0 0 24 24"><path d="M3 9h12v12H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 3l6 6M21 3l-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 000 12h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h12l3 3v13H5zM8 4v5h8V4M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 2-2.5 2-2.5 4M12 17v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8H8M8 4L5 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      </defs>
+    </svg>
+
+    <div id="app">
+      <header id="topbar">
+        <div class="brand">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2563eb"/><path d="M6 6h20v20H6zM6 16h20M16 6v20" stroke="#fff" stroke-width="2" fill="none"/></svg>
+          <h1>GridSTL</h1>
+          <span class="subtitle" data-i18n="app.subtitle"></span>
+        </div>
+        <div class="group">
+          <button class="icon-btn" id="btn-open" data-i18n-title="file.open"><svg class="ic"><use href="#i-open"/></svg></button>
+          <button class="icon-btn" id="btn-save" data-i18n-title="file.save"><svg class="ic"><use href="#i-save"/></svg></button>
+          <input type="file" id="file-input" accept=".json,application/json" hidden />
+        </div>
+        <div class="group">
+          <div class="menu-wrap">
+            <button class="text-btn" id="btn-stl" data-i18n-title="file.stl"><svg class="ic"><use href="#i-download"/></svg><span>STL</span></button>
+            <div class="menu" id="menu-stl" hidden>
+              <button data-fmt="binary" data-i18n="file.stlBinary"></button>
+              <button data-fmt="ascii" data-i18n="file.stlAscii"></button>
+            </div>
+          </div>
+          <div class="menu-wrap">
+            <button class="text-btn" id="btn-excel" data-i18n-title="file.excel"><svg class="ic"><use href="#i-download"/></svg><span>Excel</span></button>
+            <div class="menu" id="menu-excel" hidden>
+              <button data-mode="2d" data-i18n="file.excel2d"></button>
+              <button data-mode="3d" data-i18n="file.excel3d"></button>
+            </div>
+          </div>
+        </div>
+        <div class="group">
+          <button class="icon-btn" id="btn-undo" data-i18n-title="edit.undo"><svg class="ic"><use href="#i-undo"/></svg></button>
+          <button class="icon-btn" id="btn-redo" data-i18n-title="edit.redo"><svg class="ic"><use href="#i-redo"/></svg></button>
+        </div>
+        <div class="spacer"></div>
+        <button class="icon-btn" id="btn-help" data-i18n-title="help.title"><svg class="ic"><use href="#i-help"/></svg></button>
+        <button class="text-btn" id="btn-lang" data-i18n-title="lang.tip"><span data-i18n="lang.toggle"></span></button>
+      </header>
+
+      <main id="main">
+        <section class="pane" id="pane2d">
+          <div class="toolbar">
+            <div class="seg" role="group" data-i18n-title="mode.label">
+              <button class="seg-btn" id="mode-edit" data-mode="edit" data-i18n-title="tip.mode.edit"><svg class="ic"><use href="#i-select"/></svg><span data-i18n="mode.edit"></span></button>
+              <button class="seg-btn" id="mode-drawOuter" data-mode="drawOuter" data-i18n-title="tip.mode.drawOuter"><svg class="ic"><use href="#i-outline"/></svg><span data-i18n="mode.drawOuter"></span></button>
+              <button class="seg-btn" id="mode-drawHole" data-mode="drawHole" data-i18n-title="tip.mode.drawHole"><svg class="ic"><use href="#i-hole"/></svg><span data-i18n="mode.drawHole"></span></button>
+            </div>
+            <span class="sep"></span>
+            <button class="icon-btn" id="btn-del-vertex" data-i18n-title="tip.deleteVertex"><svg class="ic"><use href="#i-del-vertex"/></svg></button>
+            <button class="icon-btn" id="btn-del-hole" data-i18n-title="tip.deleteHole"><svg class="ic"><use href="#i-del-hole"/></svg></button>
+            <button class="icon-btn" id="btn-clear" data-i18n-title="tip.clearAll"><svg class="ic"><use href="#i-trash"/></svg></button>
+            <span class="sep"></span>
+            <label class="field" id="grid-field"><span data-i18n="grid.spacing"></span>
+              <input type="number" id="grid-spacing" min="0.001" step="any" value="10" /><span class="unit">mm</span></label>
+            <button class="icon-btn" id="btn-fit2d" data-i18n-title="tip.fit2d"><svg class="ic"><use href="#i-fit"/></svg></button>
+          </div>
+          <div class="toolbar sub">
+            <label class="chip"><input type="checkbox" id="d-tri2d" /><span data-i18n="disp.tri2d"></span></label>
+            <label class="chip"><input type="checkbox" id="d-vnum2d" /><span data-i18n="disp.vnum2d"></span></label>
+            <label class="chip"><input type="checkbox" id="d-tnum2d" /><span data-i18n="disp.tnum2d"></span></label>
+            <label class="chip"><input type="checkbox" id="d-coord2d" /><span data-i18n="disp.coord2d"></span></label>
+            <span class="spacer"></span>
+            <div class="rings" id="ring-list"></div>
+          </div>
+          <div class="canvas-wrap" id="wrap2d">
+            <canvas id="canvas2d"></canvas>
+            <div class="badge" id="mode-badge"></div>
+          </div>
+          <div class="notice" id="notice2d" hidden></div>
+          <footer class="statusbar">
+            <span id="stats2d"></span>
+            <span class="spacer"></span>
+            <span id="cursor2d" class="mono"></span>
+          </footer>
+        </section>
+
+        <div id="splitter" role="separator" aria-orientation="vertical"></div>
+
+        <section class="pane" id="pane3d">
+          <div class="toolbar">
+            <button class="icon-btn" id="view-reset" data-i18n-title="view.reset"><svg class="ic"><use href="#i-reset"/></svg></button>
+            <button class="text-btn" id="view-front" data-i18n-title="view.front"><span data-i18n="view.front"></span></button>
+            <button class="text-btn" id="view-top" data-i18n-title="view.top"><span data-i18n="view.top"></span></button>
+            <button class="text-btn" id="view-iso" data-i18n-title="view.iso"><span data-i18n="view.iso"></span></button>
+            <span class="sep"></span>
+            <label class="field"><span data-i18n="height.label"></span>
+              <input type="number" id="extrude-height" min="0.001" step="any" value="10" /><span class="unit">mm</span></label>
+          </div>
+          <div class="toolbar sub">
+            <label class="chip"><input type="checkbox" id="d-edges3d" /><span data-i18n="disp.edges3d"></span></label>
+            <label class="chip"><input type="checkbox" id="d-vtx3d" /><span data-i18n="disp.vtx3d"></span></label>
+            <label class="chip"><input type="checkbox" id="d-vnum3d" /><span data-i18n="disp.vnum3d"></span></label>
+            <label class="chip"><input type="checkbox" id="d-tnum3d" /><span data-i18n="disp.tnum3d"></span></label>
+          </div>
+          <div class="canvas-wrap" id="wrap3d">
+            <div id="three-host"></div>
+            <canvas id="labels3d"></canvas>
+            <div class="overlay-msg" id="msg3d" hidden></div>
+          </div>
+          <footer class="statusbar">
+            <span id="stats3d"></span>
+          </footer>
+        </section>
+      </main>
+
+      <section id="data" class="collapsed">
+        <div class="data-head" id="data-head">
+          <button class="toggle" id="data-toggle" data-i18n-title="data.toggle"><svg class="ic chev"><use href="#i-chevron"/></svg><span data-i18n="data.title"></span></button>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="2d" data-i18n="data.section"></button>
+            <button class="tab" data-tab="3d" data-i18n="data.model"></button>
+          </div>
+          <span class="hint" data-i18n="data.note"></span>
+        </div>
+        <div class="data-body" id="data-body">
+          <div class="table-box"><h4 data-i18n="data.vertices"></h4><div class="table-scroll" id="tbl-verts"></div></div>
+          <div class="table-box"><h4 data-i18n="data.triangles"></h4><div class="table-scroll" id="tbl-tris"></div></div>
+        </div>
+      </section>
+    </div>
+
+    <dialog id="help-dialog">
+      <div class="dialog-body" id="help-body" data-i18n-html="help.body"></div>
+      <form method="dialog"><button class="text-btn primary" data-i18n="help.close"></button></form>
+    </dialog>
+
+    <div id="toast" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
