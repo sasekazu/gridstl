@@ -1,6 +1,7 @@
 import { closestOnSegment, samePoint } from '../core/geometry';
 import { roundCoord, type Ring, type Vec2 } from '../core/types';
 import type { Store } from '../state/store';
+import { t } from './i18n';
 
 const C = {
   bg: '#ffffff',
@@ -20,6 +21,7 @@ const C = {
 const VERTEX_HIT = 9;
 const EDGE_HIT = 6;
 const CLOSE_HIT = 11;
+const DEL_R = 10; // radius of the on-canvas delete (x) button
 
 type Drag =
   | { kind: 'pan'; button: number; lastX: number; lastY: number; startX: number; startY: number; moved: boolean }
@@ -141,6 +143,27 @@ export class Editor2D {
     });
   }
 
+  /** On-canvas delete button next to the selected vertex (edit mode only, hidden while dragging). */
+  private deleteButton(): { x: number; y: number; r: number; enabled: boolean } | null {
+    const store = this.store;
+    if (store.mode !== 'edit' || this.drag?.kind === 'vertex') return null;
+    const sv = store.selectedVertex();
+    if (!sv) return null;
+    const ring = this.allRings().find((r) => r.id === sv.ring);
+    const p = ring?.ring[sv.index];
+    if (!ring || !p) return null;
+    const s = this.toScreen(p);
+    const m = DEL_R + 2;
+    const x = Math.min(Math.max(s.x - 18, m), this.w - m);
+    const y = Math.min(Math.max(s.y - 18, m), this.h - m);
+    return { x, y, r: DEL_R, enabled: ring.ring.length > 3 };
+  }
+
+  private hitDeleteButton(px: number, py: number): boolean {
+    const b = this.deleteButton();
+    return !!b && Math.hypot(px - b.x, py - b.y) <= b.r + 2;
+  }
+
   private updateCursorStyle(): void {
     this.canvas.style.cursor = this.store.mode === 'edit' ? 'default' : 'crosshair';
   }
@@ -241,6 +264,12 @@ export class Editor2D {
       store.addDrawPoint(this.snap(this.toWorld(p.x, p.y)), close);
       return;
     }
+    if (this.hitDeleteButton(p.x, p.y)) {
+      const sv = store.selectedVertex();
+      if (sv) store.deleteVertex(sv.ring, sv.index);
+      this.canvas.title = '';
+      return;
+    }
     const v = this.hitVertex(p.x, p.y);
     if (v) {
       store.select({ space: '2d', kind: 'vertex', index: store.meshIndex(v.ring, v.index) });
@@ -272,10 +301,17 @@ export class Editor2D {
     } else if (d?.kind === 'vertex') {
       store.dragVertex(d.ring, d.index, this.cursor);
     } else if (store.mode === 'edit') {
-      const v = this.hitVertex(p.x, p.y);
-      const edge = v ? null : this.hitEdge(p.x, p.y);
-      this.ghost = edge ? { ring: edge.ring, edge: edge.edge, pos: this.insertionPoint(edge) } : null;
-      this.canvas.style.cursor = v ? 'pointer' : edge ? 'copy' : 'default';
+      if (this.hitDeleteButton(p.x, p.y)) {
+        this.ghost = null;
+        this.canvas.style.cursor = 'pointer';
+        this.canvas.title = t('tip.deleteVertex');
+      } else {
+        this.canvas.title = '';
+        const v = this.hitVertex(p.x, p.y);
+        const edge = v ? null : this.hitEdge(p.x, p.y);
+        this.ghost = edge ? { ring: edge.ring, edge: edge.edge, pos: this.insertionPoint(edge) } : null;
+        this.canvas.style.cursor = v ? 'pointer' : edge ? 'copy' : 'default';
+      }
     }
     this.requestDraw();
   }
@@ -343,6 +379,32 @@ export class Editor2D {
     this.drawRings();
     this.drawLabels();
     this.drawInProgress();
+    this.drawDeleteButton();
+  }
+
+  private drawDeleteButton(): void {
+    const b = this.deleteButton();
+    if (!b) return;
+    const c = this.ctx;
+    c.save();
+    c.beginPath();
+    c.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    c.fillStyle = b.enabled ? C.danger : '#94a3b8';
+    c.shadowColor = 'rgba(0,0,0,0.3)';
+    c.shadowBlur = 4;
+    c.fill();
+    c.shadowBlur = 0;
+    c.lineWidth = 2;
+    c.strokeStyle = '#ffffff';
+    c.stroke();
+    const k = b.r * 0.4;
+    c.beginPath();
+    c.moveTo(b.x - k, b.y - k); c.lineTo(b.x + k, b.y + k);
+    c.moveTo(b.x + k, b.y - k); c.lineTo(b.x - k, b.y + k);
+    c.lineWidth = 2;
+    c.lineCap = 'round';
+    c.stroke();
+    c.restore();
   }
 
   private drawGrid(): void {

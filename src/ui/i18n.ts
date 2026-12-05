@@ -108,7 +108,7 @@ const ja = {
 
   'help.body':
     '<h3>基本の流れ</h3><ol><li>「外周を描く」で格子点を順にクリックし、始点をクリックして閉じます。</li><li>「穴を描く」で外周の内側に穴を追加できます。</li><li>右側に押し出した3Dモデルが表示されます。高さは数値で変更できます。</li><li>STL / JSON で保存します。</li></ol>' +
-    '<h3>2D操作</h3><ul><li>ホイール: ズーム / 右ドラッグ・中ドラッグ・空白ドラッグ: パン</li><li>描画中: Esc でキャンセル、Backspace で1点戻る</li><li>編集モード: 頂点ドラッグで移動、辺をダブルクリックで頂点追加、頂点を右クリックまたは Delete で削除、Shift+Delete で穴ごと削除</li><li>頂点・三角形をクリックすると選択され、データ一覧と3D表示でも強調されます</li><li>不正な形状は赤で表示され、出力が無効になります</li></ul>' +
+    '<h3>2D操作</h3><ul><li>ホイール: ズーム / 右ドラッグ・中ドラッグ・空白ドラッグ: パン</li><li>描画中: Esc でキャンセル、Backspace で1点戻る</li><li>編集モード: 頂点ドラッグで移動、辺をダブルクリックで頂点追加、頂点を選ぶと近くに出る赤い「×」ボタン (または右クリック / Delete) で削除、Shift+Delete で穴ごと削除</li><li>頂点・三角形をクリックすると選択され、データ一覧と3D表示でも強調されます</li><li>不正な形状は赤で表示され、出力が無効になります</li></ul>' +
     '<h3>3D操作</h3><ul><li>左ドラッグ: 回転 / ホイール: ズーム / 右ドラッグ: パン</li><li>視点は編集しても保持されます</li></ul>' +
     '<p>右上の「こども」を選ぶと、ひらがなのやさしい表示になります。</p>',
   'help.close': '閉じる',
@@ -238,7 +238,7 @@ const kids: Dict = {
     '<li>右に 立体が でるよ。「たかさ」の 数を かえると、高く したり ひくく したり できるよ。</li>' +
     '<li>上の「STL」ボタンで、3Dプリンターで つかう ファイルが できるよ。「ほぞんする」を おすと、あとで つづきから できるよ。</li></ol>' +
     '<h3>べんりな つかいかた</h3><ul>' +
-    '<li>かどを ドラッグ: うごかす / せんを ダブルクリック: かどを ふやす / かどを 右クリック か Delete: けす</li>' +
+    '<li>かどを ドラッグ: うごかす / せんを ダブルクリック: かどを ふやす / かどを クリックすると 出てくる 赤い「×」を おす (または 右クリック / Delete): けす</li>' +
     '<li>ホイール: ひろげる・ちぢめる / 右ドラッグ: かたちを ずらして 見る</li>' +
     '<li>かどや さんかくを クリックすると、下の データと 3Dでも 色が つくよ</li>' +
     '<li>3D: 左ドラッグで ぐるぐる まわす。かたちを なおしても 見え方は そのままだよ</li>' +
@@ -355,7 +355,7 @@ const en: typeof ja = {
 
   'help.body':
     '<h3>Workflow</h3><ol><li>Choose "Draw outline", click grid points in order and click the first point to close the loop.</li><li>Use "Draw hole" to add holes inside the outline.</li><li>The extruded 3D model appears on the right; change its height numerically.</li><li>Save as STL / JSON.</li></ol>' +
-    '<h3>2D controls</h3><ul><li>Wheel: zoom / right-drag, middle-drag or drag on empty space: pan</li><li>While drawing: Esc cancels, Backspace removes the last point</li><li>Edit mode: drag a vertex to move it, double-click an edge to add a vertex, right-click a vertex or press Delete to remove it, Shift+Delete removes the whole hole</li><li>Click a vertex or triangle to select it; it is highlighted in the data tables and in 3D</li><li>Invalid shapes are drawn in red and disable export</li></ul>' +
+    '<h3>2D controls</h3><ul><li>Wheel: zoom / right-drag, middle-drag or drag on empty space: pan</li><li>While drawing: Esc cancels, Backspace removes the last point</li><li>Edit mode: drag a vertex to move it, double-click an edge to add a vertex, select a vertex and press the red × button next to it (or right-click / Delete) to remove it, Shift+Delete removes the whole hole</li><li>Click a vertex or triangle to select it; it is highlighted in the data tables and in 3D</li><li>Invalid shapes are drawn in red and disable export</li></ul>' +
     '<h3>3D controls</h3><ul><li>Left-drag: rotate / wheel: zoom / right-drag: pan</li><li>The camera is kept while you edit</li></ul>',
   'help.close': 'Close',
 };

@@ -161,6 +161,18 @@ describe('Store: numbering and selection sync', () => {
     expect(s.selectedRing()).toBe(0);
   });
 
+  it('selectedVertex maps a selection back to the drawn ring index (also for a 3D top-vertex selection)', () => {
+    const s = new Store();
+    drawOuter(s, CW_SQUARE);
+    expect(s.selectedVertex()).toBeNull();
+    s.select({ space: '2d', kind: 'vertex', index: s.meshIndex(0, 2) });
+    expect(s.selectedVertex()).toEqual({ ring: 0, index: 2 });
+    s.select({ space: '3d', kind: 'vertex', index: s.meshIndex(0, 1) + 4 });
+    expect(s.selectedVertex()).toEqual({ ring: 0, index: 1 });
+    s.select({ space: '2d', kind: 'triangle', index: 0 });
+    expect(s.selectedVertex()).toBeNull();
+  });
+
   it('2D triangle selection highlights its top and bottom triangle', () => {
     const s = new Store();
     drawOuter(s, SQUARE);

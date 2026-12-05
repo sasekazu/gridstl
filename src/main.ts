@@ -72,13 +72,6 @@ function updateModeButtons(): void {
   badge.classList.toggle('edit', store.mode === 'edit');
 }
 
-function selectedDrawnVertex(): { ring: number; index: number } | null {
-  const sel = store.selection;
-  if (!sel || sel.kind !== 'vertex') return null;
-  const n = store.derived.verts.vertices.length;
-  return store.ringVertex(sel.space === '2d' ? sel.index : sel.index % Math.max(n, 1));
-}
-
 function updateHint(): void {
   let key: MsgKey = 'hint.edit';
   if (store.mode === 'drawOuter') key = store.drawing.length ? 'hint.drawOuterN' : 'hint.drawOuter0';
@@ -90,7 +83,7 @@ function updateHint(): void {
 function updateButtons(): void {
   ($('btn-undo') as HTMLButtonElement).disabled = !store.canUndo;
   ($('btn-redo') as HTMLButtonElement).disabled = !store.canRedo;
-  ($('btn-del-vertex') as HTMLButtonElement).disabled = !selectedDrawnVertex();
+  ($('btn-del-vertex') as HTMLButtonElement).disabled = !store.selectedVertex();
   const ring = store.selectedRing();
   ($('btn-del-hole') as HTMLButtonElement).disabled = !(ring !== null && ring > 0);
   ($('btn-clear') as HTMLButtonElement).disabled = !store.project.shape.outer && store.drawing.length === 0;
@@ -246,7 +239,7 @@ $('view-front').addEventListener('click', () => preview.setView('front'));
 $('view-top').addEventListener('click', () => preview.setView('top'));
 
 function deleteSelectedVertex(): void {
-  const v = selectedDrawnVertex();
+  const v = store.selectedVertex();
   if (v) store.deleteVertex(v.ring, v.index);
 }
 

@@ -387,12 +387,16 @@ export class Store {
   }
 
   /** Ring id of the selected vertex (or the ring that owns the selected 2D vertex). */
-  selectedRing(): number | null {
+  /** The selected vertex as (ring id, index in the drawn ring), or null. */
+  selectedVertex(): { ring: number; index: number } | null {
     const sel = this.selection;
     if (!sel || sel.kind !== 'vertex') return null;
     const n = this.derived.verts.vertices.length;
-    const i = sel.space === '2d' ? sel.index : sel.index % Math.max(n, 1);
-    return this.ringVertex(i)?.ring ?? null;
+    return this.ringVertex(sel.space === '2d' ? sel.index : sel.index % Math.max(n, 1));
+  }
+
+  selectedRing(): number | null {
+    return this.selectedVertex()?.ring ?? null;
   }
 
   highlight(): Highlight {
