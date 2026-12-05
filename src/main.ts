@@ -6,7 +6,7 @@ import type { Issue } from './core/validate';
 import { Store, type Mode } from './state/store';
 import { DataPanel } from './ui/dataPanel';
 import { Editor2D, fmt } from './ui/editor2d';
-import { applyStaticTranslations, getLang, setLang, t, type MsgKey } from './ui/i18n';
+import { applyStaticTranslations, getLang, setLang, t, type Lang, type MsgKey } from './ui/i18n';
 import { Preview3D } from './ui/preview3d';
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
@@ -83,7 +83,8 @@ function updateHint(): void {
   let key: MsgKey = 'hint.edit';
   if (store.mode === 'drawOuter') key = store.drawing.length ? 'hint.drawOuterN' : 'hint.drawOuter0';
   else if (store.mode === 'drawHole') key = store.drawing.length ? 'hint.drawHoleN' : 'hint.drawHole0';
-  $('hint2d').textContent = t(key);
+  // The step-by-step hint bar belongs to kids mode only; the standard mode stays uncluttered.
+  $('hint2d').textContent = getLang() === 'kids' ? t(key) : '';
 }
 
 function updateButtons(): void {
@@ -230,7 +231,7 @@ for (const topic of ['model', 'selection', 'mode', 'history', 'drawing', 'messag
 }
 
 // ------------------------------------------------------------------ toolbar wiring
-document.querySelectorAll<HTMLButtonElement>('.seg-btn').forEach((b) => b.addEventListener('click', () => store.setMode(b.dataset.mode as Mode)));
+document.querySelectorAll<HTMLButtonElement>('.seg-btn[data-mode]').forEach((b) => b.addEventListener('click', () => store.setMode(b.dataset.mode as Mode)));
 $('btn-undo').addEventListener('click', () => store.undo());
 $('btn-redo').addEventListener('click', () => store.redo());
 $('btn-del-vertex').addEventListener('click', deleteSelectedVertex);
@@ -331,16 +332,23 @@ fileInput.addEventListener('change', async () => {
 // ------------------------------------------------------------------ language / help
 function applyLanguage(): void {
   applyStaticTranslations();
+  document.querySelectorAll<HTMLButtonElement>('#lang-seg .seg-btn').forEach((b) => {
+    const on = b.dataset.lang === getLang();
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
   document.title = `GridSTL – ${t('app.subtitle')}`;
   refreshAll();
   data.refresh();
   editor.requestDraw();
   preview.requestRender();
 }
-$('btn-lang').addEventListener('click', () => {
-  setLang(getLang() === 'ja' ? 'en' : 'ja');
-  applyLanguage();
-});
+document.querySelectorAll<HTMLButtonElement>('#lang-seg .seg-btn').forEach((b) =>
+  b.addEventListener('click', () => {
+    setLang(b.dataset.lang as Lang);
+    applyLanguage();
+  }),
+);
 $('btn-help').addEventListener('click', () => ($('help-dialog') as HTMLDialogElement).showModal());
 
 // ------------------------------------------------------------------ keyboard

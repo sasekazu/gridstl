@@ -130,7 +130,7 @@ describe('Store: editing, undo / redo', () => {
     s.commitHeight();
     expect(s.derived.volume).toBeCloseTo(100 * 125);
     s.undo();
-    expect(s.project.extrudeHeight).toBe(10);
+    expect(s.project.extrudeHeight).toBe(5);
     expect(s.setHeightLive(-1)).toBe(false);
     expect(s.setHeightLive(0)).toBe(false);
   });

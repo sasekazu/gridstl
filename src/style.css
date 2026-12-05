@@ -142,3 +142,6 @@ dialog form { text-align: right; margin-top: 12px; }
 
 .hint-bar { flex: none; padding: 5px 10px; background: #fff8e1; color: #5b4a00; border-bottom: 1px solid #f3e3a3; font-size: 13px; font-weight: 600; }
 .hint-bar:empty { display: none; }
+
+#lang-seg .seg-btn { height: 26px; padding: 0 9px; }
+#lang-seg .seg-btn.kids.active { background: #f59e0b; color: #fff; }

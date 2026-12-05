@@ -48,7 +48,11 @@
         </div>
         <div class="spacer"></div>
         <button class="icon-btn" id="btn-help" data-i18n-title="help.title"><svg class="ic"><use href="#i-help"/></svg></button>
-        <button class="text-btn" id="btn-lang" data-i18n-title="lang.tip"><span data-i18n="lang.toggle"></span></button>
+        <div class="seg" id="lang-seg" role="group" aria-label="Language / モード">
+          <button class="seg-btn" data-lang="ja" title="日本語 (標準)">日本語</button>
+          <button class="seg-btn kids" data-lang="kids" title="こどもモード: ひらがなの やさしい ひょうじ">こども</button>
+          <button class="seg-btn" data-lang="en" title="English">English</button>
+        </div>
       </header>
 
       <main id="main">
@@ -95,12 +99,12 @@
         <section class="pane" id="pane3d">
           <div class="toolbar">
             <button class="icon-btn" id="view-reset" data-i18n-title="view.reset"><svg class="ic"><use href="#i-reset"/></svg></button>
-            <button class="text-btn" id="view-front" data-i18n-title="view.front"><span data-i18n="view.front"></span></button>
-            <button class="text-btn" id="view-top" data-i18n-title="view.top"><span data-i18n="view.top"></span></button>
-            <button class="text-btn" id="view-iso" data-i18n-title="view.iso"><span data-i18n="view.iso"></span></button>
+            <button class="text-btn" id="view-front" data-i18n-title="tip.view.front"><span data-i18n="view.front"></span></button>
+            <button class="text-btn" id="view-top" data-i18n-title="tip.view.top"><span data-i18n="view.top"></span></button>
+            <button class="text-btn" id="view-iso" data-i18n-title="tip.view.iso"><span data-i18n="view.iso"></span></button>
             <span class="sep"></span>
             <label class="field"><span data-i18n="height.label"></span>
-              <input type="number" id="extrude-height" min="0" step="1" value="10" /><span class="unit">mm</span></label>
+              <input type="number" id="extrude-height" min="0" step="1" value="5" /><span class="unit">mm</span></label>
           </div>
           <div class="toolbar sub">
             <label class="chip"><input type="checkbox" id="d-edges3d" /><span data-i18n="disp.edges3d"></span></label>

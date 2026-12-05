@@ -31,6 +31,10 @@ describe('detectLang', () => {
     stub(['de'], { tz: 'Asia/Tokyo' });
     expect(detectLang()).toBe('ja');
   });
+  it('a saved kids-mode choice is kept', () => {
+    stub(['en-US'], { saved: 'kids' });
+    expect(detectLang()).toBe('kids');
+  });
   it('a saved manual choice wins', () => {
     stub(['ja-JP'], { saved: 'en' });
     expect(detectLang()).toBe('en');
